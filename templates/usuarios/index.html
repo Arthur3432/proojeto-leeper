@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Início</h1>
+</div>
+
+<div class="card p-4 shadow-sm mb-4">
+    <h4>Bem-vindo ao Sistema de Controle do LEEPER!</h4>
+    <p class="text-muted">
+        Este sistema tem como objetivo auxiliar na organização do inventário do LEEPER, permitindo o cadastro,
+        consulta e controle dos materiais disponíveis no laboratório[cite: 1].
+    </p>
+
+    <h5 class="mt-3">Funcionalidades do sistema:</h5>
+    <ul>
+        <li><strong>Materiais:</strong> cadastre, consulte e gerencie os materiais disponíveis[cite: 1].</li>
+        <li><strong>Movimentações:</strong> registre entradas e saídas de materiais para manter o controle do inventário[cite: 1].</li>
+        <li><strong>Usuários:</strong> gerencie os usuários que têm acesso ao sistema[cite: 1].</li>
+    </ul>
+</div>
+
+<div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    <div>
+        Materiais com quantidade abaixo do estoque mínimo são exibidos em vermelho na lista de materiais[cite: 1].
+    </div>
+</div>
+{% endblock %} 
