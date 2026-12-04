@@ -16,8 +16,14 @@
             min-height: 100vh;
             background-color: #f8f9fa;
         }
+        @media (min-width: 768px) {
+            .sidebar {
+                min-height: 100vh;
+                position: sticky;
+                top: 0;
+            }
+        }
         .sidebar {
-            min-height: 100vh;
             background-color: #ffffff;
             border-right: 1px solid #dee2e6;
         }
@@ -32,7 +38,7 @@
             background-color: #f1f3f5;
         }
         .sidebar .nav-link.active {
-            background-color: #e9ecef;
+            background-color: #e7f1ff;
             color: #0d6efd;
         }
     </style>
@@ -41,50 +47,75 @@
 </head>
 <body>
 
+    <!-- Barra Superior Visível Apenas no Celular (< 768px) -->
+    <header class="navbar navbar-light bg-white border-bottom sticky-top d-md-none px-3 py-2 shadow-sm">
+        <a class="navbar-brand text-primary fw-bold m-0" href="{% url 'index' %}">
+            <i class="bi bi-box-seam me-2"></i>LEEPER
+        </a>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Abrir menu">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </header>
+
     <div class="container-fluid">
         <div class="row">
-            <!-- Barra Lateral (Sidebar) -->
-            <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3">
-                <div class="d-flex align-items-center mb-4">
-                    <h5 class="text-primary fw-bold m-0">
-                        <i class="bi bi-box-seam me-2"></i>LEEPER
-                    </h5>
-                </div>
+            <!-- Barra Lateral (Fixa no Desktop / Menu Deslizante Offcanvas no Celular) -->
+            <nav class="col-md-3 col-lg-2 sidebar p-0">
+                <div class="offcanvas-md offcanvas-start h-100" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+                    
+                    <!-- Cabeçalho do Menu no Celular -->
+                    <div class="offcanvas-header border-bottom">
+                        <h5 class="offcanvas-title text-primary fw-bold" id="sidebarMenuLabel">
+                            <i class="bi bi-box-seam me-2"></i>LEEPER
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Fechar"></button>
+                    </div>
 
-                <ul class="nav flex-column">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'index' %}">
-                            <i class="bi bi-house-door me-2"></i>Início
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'listar_materiais' %}">
-                            <i class="bi bi-box me-2"></i>Materiais
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'listar_movimentacoes' %}">
-                            <i class="bi bi-arrow-down-up me-2"></i>Movimentações
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'listar_usuarios' %}">
-                            <i class="bi bi-people me-2"></i>Usuários
-                        </a>
-                    </li>
-                </ul>
+                    <!-- Conteúdo da Navegação -->
+                    <div class="offcanvas-body d-flex flex-column p-3 h-100">
+                        <!-- Logo no Desktop -->
+                        <div class="d-none d-md-flex align-items-center mb-4">
+                            <h5 class="text-primary fw-bold m-0">
+                                <i class="bi bi-box-seam me-2"></i>LEEPER
+                            </h5>
+                        </div>
 
-                <hr class="my-4">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}" href="{% url 'index' %}">
+                                    <i class="bi bi-house-door me-2"></i>Início
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.resolver_match.url_name == 'listar_materiais' %}active{% endif %}" href="{% url 'listar_materiais' %}">
+                                    <i class="bi bi-box me-2"></i>Materiais
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.resolver_match.url_name == 'listar_movimentacoes' %}active{% endif %}" href="{% url 'listar_movimentacoes' %}">
+                                    <i class="bi bi-arrow-down-up me-2"></i>Movimentações
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.resolver_match.url_name == 'listar_usuarios' %}active{% endif %}" href="{% url 'listar_usuarios' %}">
+                                    <i class="bi bi-people me-2"></i>Usuários
+                                </a>
+                            </li>
+                        </ul>
 
-                <div>
-                    <a href="{% url 'logout' %}" class="nav-link text-danger">
-                        <i class="bi bi-box-arrow-right me-2"></i>Sair
-                    </a>
+                        <hr class="my-4">
+
+                        <div class="mt-auto">
+                            <a href="{% url 'logout' %}" class="nav-link text-danger">
+                                <i class="bi bi-box-arrow-right me-2"></i>Sair
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </nav>
 
             <!-- Conteúdo Principal -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-3 px-md-4 py-3 py-md-4">
                 
                 <!-- Exibição de Mensagens do Django (Notificações) -->
                 {% if messages %}
